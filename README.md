@@ -23,6 +23,8 @@ Prérequis : macOS et JDK 21. Le Makefile utilise Gradle installé sur la machin
 ou, à défaut, télécharge Gradle 8.10.2 via le wrapper. Si JDK 21 vient de
 Homebrew (`openjdk@21`), le Makefile le sélectionne automatiquement ; sinon,
 indique son chemin avec `JAVA_HOME`.
+Pour le paquetage Compose avec le JDK Homebrew, les cibles `app` et `package`
+activent l’option de compatibilité demandée par Compose Desktop.
 
 Depuis la racine du dépôt :
 
