@@ -72,8 +72,11 @@ fun main() = application {
 @Composable
 private fun AppContent(mapPanel: MapsforgeMapPanel) {
     var mapPath by remember { mutableStateOf<Path?>(null) }
-    var themes by remember { mutableStateOf(ThemeLibrary.defaultThemes()) }
-    var themeDocument by remember { mutableStateOf<ThemeDocument?>(null) }
+    val initialThemes = remember { ThemeLibrary.defaultThemes() }
+    var themes by remember { mutableStateOf(initialThemes) }
+    var themeDocument by remember(initialThemes) {
+        mutableStateOf(initialThemes.firstOrNull()?.path?.let { path -> runCatching { ThemeDocument.load(path) }.getOrNull() })
+    }
     var selectedStyleIndex by remember { mutableStateOf<Int?>(null) }
     var styleSearch by remember { mutableStateOf("") }
     var editorRevision by remember { mutableStateOf(0) }

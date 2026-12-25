@@ -37,7 +37,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg)
             packageName = "CartoForge"
-            packageVersion = "0.1.0"
+            packageVersion = "1.0.0"
 
             macOS {
                 bundleID = "fr.cartoforge.app"

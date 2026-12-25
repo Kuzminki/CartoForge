@@ -1,6 +1,7 @@
-GRADLE ?= ./gradlew
+GRADLE ?= $(shell command -v gradle 2>/dev/null || printf './gradlew')
 GRADLE_ARGS ?= --no-daemon
-JAVA_HOME ?= $(shell /usr/libexec/java_home -v 21 2>/dev/null || printf '%s' "$$(brew --prefix openjdk@21 2>/dev/null)/libexec/openjdk.jdk/Contents/Home")
+JAVA_HOME ?= $(shell if brew --prefix openjdk@21 >/dev/null 2>&1; then printf '%s/libexec/openjdk.jdk/Contents/Home' "$$(brew --prefix openjdk@21)"; else /usr/libexec/java_home -v 21 2>/dev/null; fi)
+JAVA_TOOL_OPTIONS ?= -Djavax.net.ssl.trustStore=NONE -Djavax.net.ssl.trustStoreType=KeychainStore
 
 APP_NAME := CartoForge
 BUILD_DIR := app/build
@@ -29,20 +30,20 @@ prepare:
 	@mkdir -p "$(DIST_DIR)"
 
 build: prepare
-	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:assemble
+	JAVA_HOME="$(JAVA_HOME)" JAVA_TOOL_OPTIONS="$(JAVA_TOOL_OPTIONS)" $(GRADLE) $(GRADLE_ARGS) :app:assemble
 
 app: prepare
-	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:createDistributable
+	JAVA_HOME="$(JAVA_HOME)" JAVA_TOOL_OPTIONS="$(JAVA_TOOL_OPTIONS)" $(GRADLE) $(GRADLE_ARGS) :app:createDistributable
 	@test -d "$(APP_BUNDLE)" || { echo "Build output not found: $(APP_BUNDLE)"; exit 1; }
 
 run: prepare
-	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:run
+	JAVA_HOME="$(JAVA_HOME)" JAVA_TOOL_OPTIONS="$(JAVA_TOOL_OPTIONS)" $(GRADLE) $(GRADLE_ARGS) :app:run
 
 open-app: app
 	open "$(APP_BUNDLE)"
 
 package: prepare
-	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:stageMacDmg
+	JAVA_HOME="$(JAVA_HOME)" JAVA_TOOL_OPTIONS="$(JAVA_TOOL_OPTIONS)" $(GRADLE) $(GRADLE_ARGS) :app:stageMacDmg
 
 install: install-app
 
@@ -58,4 +59,4 @@ uninstall-app:
 	rm -rf "$(INSTALLED_APP)"
 
 clean:
-	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:clean
+	JAVA_HOME="$(JAVA_HOME)" JAVA_TOOL_OPTIONS="$(JAVA_TOOL_OPTIONS)" $(GRADLE) $(GRADLE_ARGS) :app:clean

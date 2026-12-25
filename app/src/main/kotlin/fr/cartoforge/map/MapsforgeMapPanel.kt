@@ -6,7 +6,6 @@ import org.mapsforge.map.layer.cache.InMemoryTileCache
 import org.mapsforge.map.layer.renderer.TileRendererLayer
 import org.mapsforge.map.reader.MapFile
 import org.mapsforge.map.rendertheme.ExternalRenderTheme
-import org.mapsforge.map.rendertheme.InternalRenderTheme
 import java.awt.BorderLayout
 import java.awt.Dimension
 import java.nio.file.Path
@@ -26,21 +25,17 @@ class MapsforgeMapPanel : JPanel(BorderLayout()), AutoCloseable {
     fun openMap(path: Path, themePath: Path?, resetViewport: Boolean = true) {
         val nextMap = MapFile(path.toFile())
         try {
-            val cache = InMemoryTileCache(256)
-            val nextLayer = TileRendererLayer(
-                cache,
-                nextMap,
-                mapView.model.mapViewPosition,
-                AwtGraphicFactory.INSTANCE,
-            )
-            if (themePath == null) {
-                nextLayer.setXmlRenderTheme(InternalRenderTheme.DEFAULT)
-            } else {
-                nextLayer.setXmlRenderTheme(ExternalRenderTheme(themePath.toFile()))
+            val nextLayer = themePath?.let { theme ->
+                TileRendererLayer(
+                    InMemoryTileCache(256),
+                    nextMap,
+                    mapView.model.mapViewPosition,
+                    AwtGraphicFactory.INSTANCE,
+                ).apply { setXmlRenderTheme(ExternalRenderTheme(theme.toFile())) }
             }
 
             mapView.layerManager.layers.clear()
-            mapView.layerManager.layers.add(nextLayer)
+            nextLayer?.let(mapView.layerManager.layers::add)
             mapFile?.close()
             mapFile = nextMap
             activeLayer = nextLayer

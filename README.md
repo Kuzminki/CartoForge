@@ -19,9 +19,10 @@ des symboles.
 
 ## Développement
 
-Prérequis : macOS et JDK 21. Le wrapper télécharge Gradle 8.10.2 à sa
-première utilisation. Si JDK 21 vient de Homebrew (`openjdk@21`), le Makefile
-le sélectionne automatiquement ; sinon, indique son chemin avec `JAVA_HOME`.
+Prérequis : macOS et JDK 21. Le Makefile utilise Gradle installé sur la machine
+ou, à défaut, télécharge Gradle 8.10.2 via le wrapper. Si JDK 21 vient de
+Homebrew (`openjdk@21`), le Makefile le sélectionne automatiquement ; sinon,
+indique son chemin avec `JAVA_HOME`.
 
 Depuis la racine du dépôt :
 
