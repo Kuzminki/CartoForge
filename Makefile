@@ -1,5 +1,6 @@
-GRADLE ?= gradle
+GRADLE ?= ./gradlew
 GRADLE_ARGS ?= --no-daemon
+JAVA_HOME ?= $(shell /usr/libexec/java_home -v 21 2>/dev/null || printf '%s' "$$(brew --prefix openjdk@21 2>/dev/null)/libexec/openjdk.jdk/Contents/Home")
 
 APP_NAME := CartoForge
 BUILD_DIR := app/build
@@ -22,24 +23,26 @@ help:
 	  'make clean          Remove Gradle build artifacts'
 
 prepare:
-	@command -v "$(GRADLE)" >/dev/null 2>&1 || { echo "Gradle not found. Install Gradle 8.10.x or set GRADLE=/path/to/gradle."; exit 127; }
+	@test -x "$(GRADLE)" || { echo "Gradle wrapper not found or not executable: $(GRADLE)"; exit 127; }
+	@test -x "$(JAVA_HOME)/bin/java" || { echo "JDK 21 not found. Install OpenJDK 21 with Homebrew or set JAVA_HOME to a JDK 21 installation."; exit 127; }
+	@"$(JAVA_HOME)/bin/java" -version 2>&1 | grep -Eq 'version "21\.' || { echo "JAVA_HOME must point to JDK 21: $(JAVA_HOME)"; exit 1; }
 	@mkdir -p "$(DIST_DIR)"
 
 build: prepare
-	$(GRADLE) $(GRADLE_ARGS) :app:assemble
+	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:assemble
 
 app: prepare
-	$(GRADLE) $(GRADLE_ARGS) :app:createDistributable
+	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:createDistributable
 	@test -d "$(APP_BUNDLE)" || { echo "Build output not found: $(APP_BUNDLE)"; exit 1; }
 
 run: prepare
-	$(GRADLE) $(GRADLE_ARGS) :app:run
+	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:run
 
 open-app: app
 	open "$(APP_BUNDLE)"
 
 package: prepare
-	$(GRADLE) $(GRADLE_ARGS) :app:stageMacDmg
+	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:stageMacDmg
 
 install: install-app
 
@@ -55,4 +58,4 @@ uninstall-app:
 	rm -rf "$(INSTALLED_APP)"
 
 clean:
-	$(GRADLE) $(GRADLE_ARGS) :app:clean
+	JAVA_HOME="$(JAVA_HOME)" $(GRADLE) $(GRADLE_ARGS) :app:clean

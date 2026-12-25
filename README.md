@@ -19,19 +19,21 @@ des symboles.
 
 ## Développement
 
-Prérequis : macOS, JDK 21 et Gradle 8.10.x.
+Prérequis : macOS et JDK 21. Le wrapper télécharge Gradle 8.10.2 à sa
+première utilisation. Si JDK 21 vient de Homebrew (`openjdk@21`), le Makefile
+le sélectionne automatiquement ; sinon, indique son chemin avec `JAVA_HOME`.
 
 Depuis la racine du dépôt :
 
 ```sh
-gradle :app:run
+make help
+make run
+make app
+make package
 ```
 
-Pour construire puis ranger un DMG dans `dist/macos/` :
-
-```sh
-gradle :app:stageMacDmg
-```
+`make app` crée l’application `.app`, tandis que `make package` construit et
+range le DMG dans `dist/macos/`.
 
 Ouvre un fichier `.map` depuis l’application. Les fichiers de cartes ne sont
 pas embarqués dans le paquet.
