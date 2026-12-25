@@ -1,0 +1,17 @@
+# Gradle and compiled output
+.gradle/
+**/build/
+dist/macos/*
+!dist/macos/.gitkeep
+
+# Local map data can be very large and may have separate redistribution terms
+maps/local/**
+!maps/local/README.md
+
+# Temporary render-theme copies created for the live preview
+styles/**/.cartoforge-preview-*.xml
+
+# macOS and IDE files
+.DS_Store
+.idea/
+*.iml
