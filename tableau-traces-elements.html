@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traces configurables · Elements.xml</title>
+  <style>
+    :root { color-scheme: light; --ink:#1f2937; --muted:#5b6472; --line:#d9dee7; --paper:#fff; --wash:#f4f6f9; --blue:#2457a6; --green:#176b48; --amber:#8a5700; }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f3f5f8; color:var(--ink); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif }
+    main { max-width:1440px; margin:auto; padding:28px 22px 52px }
+    h1 { margin:0 0 8px; font-size:clamp(1.6rem,3vw,2.25rem); line-height:1.15 }
+    h2 { margin:30px 0 10px; font-size:1.3rem }
+    p { margin:8px 0; color:var(--muted) }
+    .intro { max-width:1000px }
+    .callout { margin:18px 0; padding:14px 16px; border:1px solid #cbd7ea; border-left:4px solid #4574b6; border-radius:8px; background:#f9fbff; color:#273a55 }
+    .toolbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:18px 0 12px; padding:11px; border:1px solid var(--line); border-radius:10px; background:#ffffffed; backdrop-filter:blur(8px) }
+    .toolbar input[type=search] { flex:1 1 260px; min-width:180px }
+    input, select, button { min-height:38px; padding:7px 10px; border:1px solid #bdc5d1; border-radius:7px; background:#fff; color:var(--ink); font:inherit }
+    button { cursor:pointer; font-weight:600 }
+    button:hover { background:#f0f4fa }
+    .count { color:var(--muted); font-size:.9rem; white-space:nowrap }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:10px; background:var(--paper); box-shadow:0 2px 10px #1f29370b }
+    table { width:100%; min-width:1040px; border-collapse:collapse; table-layout:fixed }
+    col.pick { width:54px } col.ref { width:68px } col.family { width:156px } col.tag { width:145px } col.code { width:220px } col.legend { width:174px } col.status { width:196px }
+    thead th { position:sticky; top:60px; z-index:2; padding:11px 10px; border-bottom:1px solid #bbc4d2; background:#eef1f6; color:#293546; text-align:left; font-size:.86rem }
+    tbody tr.group-row th { padding:10px; background:#e8edf5; color:#233651; text-align:left; font-size:.95rem; letter-spacing:.015em }
+    tbody tr.item:nth-child(even) { background:#fafbfd }
+    td { padding:8px 10px; border-bottom:1px solid #edf0f4; vertical-align:middle }
+    tr.item:hover { background:#f0f6ff }
+    td.pick { text-align:center }
+    td.pick input { width:18px; min-height:auto; height:18px; accent-color:var(--blue); cursor:pointer }
+    .refcode { color:#586579; font: .78rem ui-monospace,SFMono-Regular,Menlo,monospace }
+    code { font: .85rem ui-monospace,SFMono-Regular,Menlo,monospace; white-space:normal; overflow-wrap:anywhere; color:#173a70 }
+    .meaning { font-size:.9rem }
+    .detail { display:block; margin-top:3px; color:var(--muted); font-size:.78rem }
+    .sample { display:block; width:156px; height:32px }
+    .pill { display:inline-block; padding:3px 8px; border-radius:999px; background:#edf0f4; color:#465262; font-size:.76rem; line-height:1.35 }
+    .pill.on { background:#e5f3eb; color:#145c3d }
+    .pill.off { background:#fff0dd; color:#7a4d00 }
+    .pill.mod { background:#e8effb; color:#244f8a }
+    .pill.opt { background:#f0eafa; color:#603d8c }
+    .footnotes { margin-top:20px; padding:15px 17px; border:1px solid var(--line); border-radius:9px; background:#fff }
+    .footnotes h2 { margin:0 0 8px; font-size:1.05rem }
+    .footnotes ul { margin:8px 0 0; padding-left:21px; color:var(--muted) }
+    .footnotes li { margin:5px 0 }
+    .empty { display:none; padding:20px; text-align:center; color:var(--muted) }
+    @media (max-width:680px) { main { padding:20px 10px 36px } .toolbar { position:static } thead th { top:0 } }
+    @media print { body { background:#fff } main { max-width:none; padding:0 } .toolbar,.callout { display:none } .table-wrap { overflow:visible; border:0; box-shadow:none } table { min-width:0; font-size:10px } col.pick { display:none } th.pick,td.pick { display:none } thead th { position:static } .sample { width:120px } tbody tr { break-inside:avoid } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Traces configurables dans <code>Elements.xml</code></h1>
+  <p class="intro">Inventaire des familles de lignes, itinéraires et principaux tags qui influencent leur rendu dans ce thème Mapsforge. Les valeurs affichées sont celles que le XML reconnaît, y compris certains codes internes aux cartes OpenAndroMaps.</p>
+  <div class="callout"><strong>Comment lire les échantillons :</strong> ils reprennent les couleurs et motifs des règles de la source au zoom 14, avec une épaisseur agrandie pour rester lisible à l’écran. La colonne « Profil Randonnée » indique si la règle ou sa couche est activée dans le profil Randonnée d’origine. Cochez des lignes pour préparer votre sélection Gravel ; elle reste dans ce navigateur et peut être exportée en CSV.</div>
+
+  <div class="toolbar" role="region" aria-label="Filtrer et sélectionner les lignes">
+    <input id="search" type="search" placeholder="Rechercher un code ou une signification…" aria-label="Rechercher dans le tableau">
+    <select id="statusFilter" aria-label="Filtrer par disponibilité dans le profil Randonnée">
+      <option value="all">Tous les statuts</option><option value="on">Actif en Randonnée</option><option value="off">Autre profil / couche inactive</option><option value="mod">Code conditionnel ou modificateur</option><option value="opt">Couche optionnelle</option>
+    </select>
+    <button id="export">Exporter la sélection CSV</button>
+    <button id="clear">Effacer les coches</button>
+    <span id="count" class="count" aria-live="polite"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <colgroup><col class="pick"><col class="ref"><col class="family"><col class="tag"><col class="code"><col class="legend"><col><col class="status"></colgroup>
+      <thead><tr><th class="pick">Gravel</th><th>Réf.</th><th>Famille</th><th>Clé XML / OSM</th><th>Code ou valeur</th><th>Légende graphique</th><th>Signification / effet</th><th>Profil Randonnée</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="empty">Aucune ligne ne correspond à cette recherche.</div>
+  </div>
+
+  <div class="footnotes">
+    <h2>À garder en tête</h2>
+    <ul>
+      <li>Le XML décrit des règles de rendu, pas un dictionnaire universel de toutes les valeurs OpenStreetMap. Cette liste couvre les familles linéaires et les tags pertinents présents dans <code>Elements.xml</code>.</li>
+      <li>Une couleur ou un motif peut dépendre d’autres tags (surface, accès, visibilité, pont/tunnel) et de la présence des données dans la carte. « Actif » signifie que le profil permet la règle ; cela ne garantit pas qu’un objet portant le tag existe dans la zone affichée.</li>
+      <li>Les codes comme <code>bic_*</code>, <code>ft_*</code>, <code>cw_*</code>, <code>hknetwork</code> ou <code>mtbnetwork</code> sont les valeurs que ce thème attend dans les cartes OpenAndroMaps ; elles ne sont pas toutes des valeurs OSM brutes.</li>
+      <li>Les lignes cochées ne modifient aucun fichier de thème. Exportez le CSV ou communiquez les références cochées ; le V7 sera créé ensuite à partir de la sélection.</li>
+    </ul>
+  </div>
+</main>
+<script>
+const data = [
+  // Routes, rues et sentiers
+  ['Voies de circulation','highway','motorway','Autoroute. La règle de zoom rapproché ajoute une bordure sombre et un cœur orange.','on',{layers:[['#333333',9],['#F8F8F8',6],['#FF4D00',3.5]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','trunk · trunk_link','Route principale de liaison interurbaine et bretelle.','on',{layers:[['#222222',7],['#FF7700',3.5]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','primary · primary_link','Route principale et bretelle.','on',{layers:[['#222222',7],['#FF9500',3.5]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','secondary · secondary_link','Route secondaire et bretelle.','on',{layers:[['#222222',7],['#FFDF33',3.5]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','tertiary · tertiary_link','Route tertiaire et bretelle.','on',{layers:[['#222222',7],['#FFEC8B',3.5]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','unclassified · residential · road · ford','Voie locale, route non classée, route non pavée générique ou voie à gué.','on',{layers:[['#222222',6],['#FFFFFF',3]]},'Hiking : règle générale active ; surface/gué peuvent ajouter un détail.'],
+  ['Voies de circulation','highway','living_street','Rue résidentielle à circulation apaisée.','on',{layers:[['#222222',6],['#E0E0E0',3]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','service · busway','Voie de service ou voie réservée aux bus ; le sous-tag service (alley, driveway, parking_aisle…) ajuste l’épaisseur.','on',{layers:[['#333333',6],['#FFFFFF',4],['#AAAAAA',2]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','track · byway','Chemin agricole ou forestier. Le tag tracktype et la surface changent le motif et la couleur.','on',{layers:[['#925D3A',3.5]],dash:'21 5'},'Hiking : couche Sentiers + chemins active.'],
+  ['Voies de circulation','highway','cycleway','Piste cyclable dédiée. En Randonnée, rendue selon foot et surface ; la ligne bleue indique une piste identifiable comme cyclable.','on',{layers:[['#FFFFFF',6],['#3366FF',3]]},'Hiking : règle active ; apparence conditionnée par foot/surface.'],
+  ['Voies de circulation','highway','footway','Chemin piéton. Le thème le distingue de path, puis ajuste le motif selon visibilité et difficulté.','on',{layers:[['#888888',3.5]],dash:'17 1'},'Hiking : règle active.'],
+  ['Voies de circulation','highway','path','Sentier générique. Par défaut, trait brun ; les tags de difficulté/visibilité modifient le style.','on',{layers:[['#9C6800',3.5]],dash:'17 1'},'Hiking : règle active.'],
+  ['Voies de circulation','highway','bridleway','Chemin équestre. En Randonnée, accès piéton et visibilité déterminent son affichage.','on',{layers:[['#AB7846',3.5]],dash:'1 5'},'Hiking : règle active si l’accès piéton convient.'],
+  ['Voies de circulation','highway','steps','Escaliers.','on',{layers:[['#888888',3.5]],dash:'3 3'},'Hiking : règle active.'],
+  ['Voies de circulation','highway','pedestrian','Zone ou rue piétonne représentée en trait lorsqu’elle est linéaire.','on',{layers:[['#222222',6],['#FFFFFF',3]]},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','construction','Voie en construction ; trait clair discontinu.','on',{layers:[['#888888',6],['#F8F8F8',3]],dash:'15 3'},'Hiking : règle générale active.'],
+  ['Voies de circulation','highway','via_ferrata','Via ferrata ; motif spécialisé avec symboles de câbles/échelons.','on',{layers:[['#666666',2]],dash:'2 11 2 4'},'Hiking : règle active à partir du zoom 13 si le drapeau OAM est présent.'],
+  ['Voies de circulation','highway','raceway','Piste de course ; trait rouge et blanc discontinu.','on',{layers:[['#FFFFFF',5],['#DD0000',2]],dash:'10 10'},'Règle générale active.'],
+  ['Voies de circulation','highway','bus_guideway','Voie guidée pour bus. Également reconnue dans les règles communes aux lignes de transport ferré.','on',{layers:[['#9999CC',4]],dash:'2 3 2 14'},'Règle générale active.'],
+  ['Voies de circulation','leisure','ls_track','Piste ou sentier de loisir (valeur interne OAM rencontrée dans les règles VTT).','off',{layers:[['#B36C4C',4]],dash:'10 6'},'Présent dans des règles VTT ; catégorie mtb absente du profil Randonnée.'],
+
+  // Réseaux d'itinéraires
+  ['Itinéraires balisés','hknetwork','lwn · own','Réseau de randonnée local ou itinéraire sans niveau de réseau ; trait jaune translucide.','on',{layers:[['#F0FF00',5]]},'Couche Itinéraires de randonnée activée dans Hiking.'],
+  ['Itinéraires balisés','hknetwork','rwn','Réseau de randonnée régional ; trait vert translucide.','on',{layers:[['#00FF50',5]]},'Couche Itinéraires de randonnée activée dans Hiking.'],
+  ['Itinéraires balisés','hknetwork','nwn','Réseau de randonnée national ; trait vert clair translucide.','on',{layers:[['#FF4080',5]]},'Couche Itinéraires de randonnée activée dans Hiking.'],
+  ['Itinéraires balisés','hknetwork','iwn','Réseau de randonnée international ; trait bleu translucide.','on',{layers:[['#2060FF',5]]},'Couche Itinéraires de randonnée activée dans Hiking.'],
+  ['Itinéraires balisés','network','ocn · lcn','Réseau cyclable local ou régional de proximité.','off',{layers:[['#18E0F2',5]]},'Couche vélo non liée à Hiking ; au zoom 14 le trait exige aussi la couche Itinéraires soulignés.'],
+  ['Itinéraires balisés','network','rcn','Réseau cyclable régional.','off',{layers:[['#8000FF',5]]},'Couche vélo non liée à Hiking ; au zoom 14 le trait exige aussi la couche Itinéraires soulignés.'],
+  ['Itinéraires balisés','network','ncn','Réseau cyclable national.','off',{layers:[['#BB0040',5]]},'Couche vélo non liée à Hiking ; au zoom 14 le trait exige aussi la couche Itinéraires soulignés.'],
+  ['Itinéraires balisés','network','icn','Réseau cyclable international.','off',{layers:[['#0040FF',5]]},'Couche vélo non liée à Hiking ; au zoom 14 le trait exige aussi la couche Itinéraires soulignés.'],
+  ['Itinéraires balisés','mtbnetwork','lmn · omn','Réseau VTT local.','off',{layers:[['#F0FF00',5]]},'Couche VTT non liée à Hiking ; au zoom 14 le trait exige aussi Itinéraires VTT soulignés.'],
+  ['Itinéraires balisés','mtbnetwork','rmn','Réseau VTT régional.','off',{layers:[['#00FF50',5]]},'Couche VTT non liée à Hiking ; au zoom 14 le trait exige aussi Itinéraires VTT soulignés.'],
+  ['Itinéraires balisés','mtbnetwork','nmn','Réseau VTT national.','off',{layers:[['#00FF50',5]]},'Couche VTT non liée à Hiking ; au zoom 14 le trait exige aussi Itinéraires VTT soulignés.'],
+  ['Itinéraires balisés','mtbnetwork','imn','Réseau VTT international.','off',{layers:[['#00FF50',5]]},'Couche VTT non liée à Hiking ; au zoom 14 le trait exige aussi Itinéraires VTT soulignés.'],
+  ['Itinéraires balisés','osmc_color','wmco_yellow · green · red · black · white · purple · blue · orange · brown · gray','Couleur du symbole de balisage OSMC. Les dix codes wmco_* ont chacun leur teinte ; leur motif dépend de la couche Waymarks.','opt',{colors:['#EED800','#44DD44','#EE4444','#000000','#FFFFFF','#BB55CC','#4444EE','#EB8D00','#BC6823','#AAAAAA']},'Couche Balisage référencée par Hiking, désactivée par défaut.'],
+
+  // Transport et objets linéaires
+  ['Transport et infrastructures','railway','rail','Voie ferrée principale ; double rail sombre et traverses répétées.','on',{layers:[['#333333',6],['#E6E6E6',3]],dash:'15 15'},'Règle générale active.'],
+  ['Transport et infrastructures','railway','tram · light_rail','Tramway ou métro léger ; rails et traverses lilas.','on',{layers:[['#9999CC',4]],dash:'2 3 2 14'},'Règle générale active ; réseau de transport ajoute une couche.'],
+  ['Transport et infrastructures','railway','subway','Ligne de métro souterrain.','on',{layers:[['#0F0F4C',5],['#B7B7E6',2]],dash:'12 18'},'Règle générale active.'],
+  ['Transport et infrastructures','railway','narrow_gauge · preserved · funicular · miniature','Voie étroite, touristique/conservée, funiculaire ou voie miniature.','on',{layers:[['#333333',5],['#E6E6E6',2]],dash:'12 12'},'Règle générale active ; le symbole funiculaire dépend de la couche Transport.'],
+  ['Transport et infrastructures','railway','disused','Ancienne voie ferrée désaffectée, motif discontinu pâle.','on',{layers:[['#999999',3]],dash:'15 23'},'Règle générale active.'],
+  ['Transport et infrastructures','railway','abandoned','Voie ferrée abandonnée, petits segments espacés.','on',{layers:[['#888888',3]],dash:'3 1 3 1 3 1 3 23'},'Règle générale active.'],
+  ['Transport et infrastructures','waterway','river','Cours d’eau important.','on',{layers:[['#B3DDFF',4]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','waterway','stream','Ruisseau.','on',{layers:[['#B3DDFF',2.5]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','waterway','canal','Canal ; contour neutre et cœur bleu.','on',{layers:[['#A69D9D',5],['#B3DDFF',3]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','waterway','drain','Drain ; trait gris et bleu.','on',{layers:[['#A69D9D',4],['#B3DDFF',2]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','waterway','ditch','Fossé ; mince trait bleu.','on',{layers:[['#B3DDFF',2.5]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','waterway','riverbank · natural=water','Berge ou contour d’une eau ; peut être une ligne ou le bord d’une surface remplie.','on',{layers:[['#B3DDFF',4]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','waterway','dam · weir','Barrage ou seuil ; trait technique gris/bleu, détails en tirets.','on',{layers:[['#A69D9D',5],['#E6F0FF',3],['#B3DDFF',1.5]],dash:'3 4'},'Couche Fond de carte Hiking active à partir du zoom 9.'],
+  ['Transport et infrastructures','waterway','dock · lock_gate · lock=yes','Bassin portuaire, porte d’écluse ou écluse. Lock_gate peut être ponctuel ; lock=yes s’affiche en trait.','on',{layers:[['#A69D9D',5],['#B3DDFF',2]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','route','ferry','Ligne de traversée en ferry, gris en tirets longs.','on',{layers:[['#707070',3]],dash:'15 10'},'Règle générale active.'],
+  ['Transport et infrastructures','aerialway','cable_car · gondola · chair_lift · mixed_lift','Téléphérique, télécabine, télésiège ou appareil mixte ; câble avec symboles répétés selon la couche Transport.','on',{layers:[['#404040',2]],dash:'1 9'},'Câble actif ; pictogrammes dans la couche Transport de Hiking.'],
+  ['Transport et infrastructures','aerialway','drag_lift · rope_tow · magic_carpet · goods · zip_line','Remonte-pente à câble, tapis, appareil de service ou tyrolienne.','on',{layers:[['#606060',2]],dash:'1 9'},'Câble actif ; pictogrammes selon la couche Transport.'],
+  ['Transport et infrastructures','aeroway','runway · apron','Piste ou aire d’aéroport. Souvent une surface fermée avec contour ; affichage linéaire si la géométrie est ouverte.','on',{layers:[['#9EA199',6],['#FFFCF0',3]]},'Règle générale active.'],
+  ['Transport et infrastructures','aeroway','taxiway','Voie de circulation d’avion.','on',{layers:[['#9EA199',6],['#FFFCF0',3]]},'Règle générale active.'],
+  ['Transport et infrastructures','aeroway','helipad','Héliport ; généralement surfacique.','on',{layers:[['#9EA199',2]]},'Règle générale active.'],
+  ['Transport et infrastructures','power','line','Ligne électrique haute tension, trait vert olive ponctué de longues portées.','on',{layers:[['#799079',2]],dash:'1 24'},'Règle générale active jusqu’aux zooms rapprochés.'],
+  ['Transport et infrastructures','power','minor_line','Ligne électrique secondaire, ponctuation différente de power=line.','on',{layers:[['#799079',2]],dash:'1 18 8 4 8 4'},'Règle générale active jusqu’aux zooms rapprochés.'],
+  ['Transport et infrastructures','man_made','pipeline','Canalisation ; trait bleu-gris avec fine ligne en tirets.','on',{layers:[['#B8C8D9',5],['#DAECED',3]],dash:'7 1'},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','man_made','pier','Jetée ou quai ; trait beige hachuré.','on',{layers:[['#BAA468',4],['#997B29',2]],dash:'1 4'},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','man_made','breakwater · groyne','Brise-lames ou épi ; trait gris clair, détails espacés.','off',{layers:[['#A69D9D',4],['#E6F0FF',2]],dash:'1 8'},'Couche Relief et paysage ; règles actives seulement à partir du zoom 15.'],
+  ['Transport et infrastructures','man_made · embankment','embankment · emb_yes','Remblai ; ligne brune avec hachures de talus. emb_yes est une valeur OAM de la clé embankment.','on',{layers:[['#B3A18F',4]],dash:'1 8'},'Couche Relief et éléments de paysage Hiking active.'],
+  ['Transport et infrastructures','man_made','dyke','Digue ; trait brun à hachures de talus.','off',{layers:[['#B3A18F',4]],dash:'1 8'},'Même couche Paysage, mais cette règle n’apparaît qu’à partir du zoom 15.'],
+  ['Transport et infrastructures','man_made','cutline','Ligne de coupe forestière ; trait vert-bleu.','on',{layers:[['#40DDFF',3]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','barrier','fence · chain','Clôture ou chaîne ; ligne noire discontinue / continue selon la valeur.','on',{layers:[['#333333',3]],dash:'2 2'},'Couches Fond de carte et Barrières actives.'],
+  ['Transport et infrastructures','barrier','hedge','Haie ; double trait vert.','on',{layers:[['#A5CBA5',4],['#CBE1CB',2]],dash:'2 5'},'Couches Fond de carte et Barrières actives.'],
+  ['Transport et infrastructures','barrier · building','wall · city_wall','Mur ou muraille ; trait gris avec hachures claires.','on',{layers:[['#A69D9D',4],['#E6DFDF',2]],dash:'5 1'},'Couches Fond de carte et Barrières actives.'],
+  ['Transport et infrastructures','barrier','retaining_wall','Mur de soutènement ; hachures de talus.','on',{layers:[['#A69D9D',4],['#E6DFDF',2]],dash:'5 1'},'Couches Fond de carte et Barrières actives.'],
+  ['Transport et infrastructures','barrier','ditch','Fossé utilisé comme barrière ; hachures brunes.','on',{layers:[['#B3A18F',3]],dash:'1 4 1 4'},'Couches Fond de carte et Barrières actives.'],
+  ['Transport et infrastructures','barrier','gate · lift_gate · kissing_gate · stile · turnstile · cycle_barrier · bollard · log · block','Obstacles ou points d’accès. Le rendu est principalement un pictogramme au nœud, pas un trait linéaire propre à chaque valeur.','on',{marker:'×'},'Couche Barrières Hiking active ; plusieurs valeurs sont ponctuelles.'],
+  ['Transport et infrastructures','natural','cliff','Falaise ; fine ligne gris-brun.','on',{layers:[['#707070',3]]},'Couche Relief et éléments de paysage Hiking active.'],
+  ['Transport et infrastructures','natural','ridge · arete','Crête / arête ; trait gris translucide pointillé.','on',{layers:[['#606060',3]],dash:'6 8'},'Couche Relief et éléments de paysage Hiking active.'],
+  ['Transport et infrastructures','natural','gorge','Gorge ; lignes de part et d’autre du tracé.','on',{layers:[['#606060',2]],dash:'2 2'},'Couche Relief et éléments de paysage Hiking active.'],
+  ['Transport et infrastructures','natural','earth_bank · gully','Berge de terre ou ravine ; hachures orientées.','on',{layers:[['#99855C',3]],dash:'1 8'},'Couche Relief et éléments de paysage Hiking active.'],
+  ['Transport et infrastructures','natural','tree_row','Alignement d’arbres ; ligne verte avec petites marques répétées.','on',{layers:[['#89BE8C',3],['#A688BD',1]],dash:'1 8'},'Couche Relief et éléments de paysage Hiking active.'],
+  ['Transport et infrastructures','natural','crevasse','Crevasse ; trait bleu pâle, parfois doublé d’un filet blanc.','on',{layers:[['#88F7F7',4],['#E8FFFF',1]]},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','natural','crater','Bord de cratère ; contour et petits traits/points.','on',{layers:[['#614646',3]],dash:'1.5 1.5'},'Couche Fond de carte Hiking active.'],
+  ['Transport et infrastructures','boundary','admin_level=2 · 3 · 4','Limites administratives ; style et espacement des pointillés changent avec le niveau administratif.','on',{layers:[['#444444',3]],dash:'15 15'},'Couche Frontières Hiking active.'],
+  ['Transport et infrastructures','boundary · leisure','protected_area · national_park · nature_reserve','Limite d’aire protégée ou de parc ; pointillés verts translucides.','off',{layers:[['#9DFF9C',3]],dash:'15 5 5 5'},'Couche Frontières, règle active seulement à partir du zoom 15.'],
+  ['Transport et infrastructures','boundary','aboriginal_lands','Limite de territoire autochtone ; motif orange en tirets, ajouté aux zooms détaillés.','off',{layers:[['#FF8000',3]],dash:'15 5 5 5'},'Couche Frontières, règle active seulement à partir du zoom 15.'],
+  ['Transport et infrastructures','piste:type','downhill','Piste de ski alpin ; bleu pâle, trait plus épais en ligne ouverte.','on',{layers:[['#98F5FF',5]]},'Couche Sports incluse dans Hiking.'],
+  ['Transport et infrastructures','piste:type','nordic','Piste de ski de fond ; tirets bleu clair.','on',{layers:[['#98F5FF',3]],dash:'20 15'},'Couche Sports incluse dans Hiking.'],
+  ['Transport et infrastructures','piste:type','sled','Piste de luge ; points/tirets cyan.','on',{layers:[['#98F5FF',4]],dash:'1 5 7 5'},'Couche Luge incluse dans Hiking.'],
+  ['Transport et infrastructures','contour_ext','elevation_minor','Courbe de niveau mineure, code OAM interne.','off',{layers:[['#8E8072',2]]},'Pas de trait mineur au zoom 14 dans Hiking montagne ; actif en profil plat ou à d’autres zooms.'],
+  ['Transport et infrastructures','contour_ext','elevation_medium','Courbe de niveau intermédiaire.','on',{layers:[['#8E8072',2]]},'Profil Hiking : catégorie Montagnes active au zoom 14.'],
+  ['Transport et infrastructures','contour_ext','elevation_major','Courbe de niveau maîtresse, généralement étiquetée avec l’altitude.','on',{layers:[['#8E8072',4]]},'Profil Hiking : catégorie Montagnes active au zoom 14.'],
+
+  // Tags qui changent l'apparence
+  ['Surface et qualité','surface','asphalt · paved','Surface asphaltée ou pavée ; peut faire ressortir un trait clair/continu.','mod',{layers:[['#FFFFFF',4]]},'Modificateur conditionnel ; ne crée pas une voie sans highway.'],
+  ['Surface et qualité','surface','smooth_paved · rough_paved','Revêtement lisse ou rugueux ; détails gris ponctués selon le type de voie.','mod',{layers:[['#AAAAAA',3]],dash:'2 2'},'Modificateur conditionnel.'],
+  ['Surface et qualité','surface','compacted','Surface compactée ; le thème la groupe généralement avec les surfaces non pavées.','mod',{layers:[['#D9D0C7',4]]},'Modificateur conditionnel.'],
+  ['Surface et qualité','surface','gravel','Gravier ; cœur beige/gris et petits tirets selon la voie.','mod',{layers:[['#D9D0C7',4],['#B3ABA4',2]],dash:'2 2'},'Modificateur conditionnel.'],
+  ['Surface et qualité','surface','raw · winter · unpaved','Terre nue, hivernale ou non revêtue ; rendus beige et hachuré selon les règles.','mod',{layers:[['#D9D0C7',4]],dash:'2 2'},'Modificateur conditionnel.'],
+  ['Surface et qualité','surface','valeur absente (~)','Le thème applique souvent un style de base ; certaines couches n’ajoutent un motif qu’en l’absence de surface indiquée.','mod',{layers:[['#AAAAAA',2]],dash:'1 16'},'Absence de tag, représentée ici par le tireté d’une couche de surface étendue.'],
+  ['Surface et qualité','tracktype','grade1','Chemin compacté de meilleure qualité.','mod',{layers:[['#925D3A',3]],dash:'21 5'},'Couche Sentiers active ; style brun plus continu/clair.'],
+  ['Surface et qualité','tracktype','grade2','Chemin compacté de qualité moyenne.','mod',{layers:[['#925D3A',3]],dash:'21 5'},'Couche Sentiers active.'],
+  ['Surface et qualité','tracktype','grade3','Chemin de qualité moyenne à faible ; tirets alternés.','mod',{layers:[['#925D3A',3]],dash:'21 5 8 5'},'Couche Sentiers active.'],
+  ['Surface et qualité','tracktype','grade4','Chemin peu compacté ; tirets espacés.','mod',{layers:[['#925D3A',3]],dash:'21 5 8 5'},'Couche Sentiers active.'],
+  ['Surface et qualité','tracktype','grade5','Chemin de faible qualité ; petits tirets.','mod',{layers:[['#925D3A',3]],dash:'8 5'},'Couche Sentiers active.'],
+  ['Surface et qualité','service','alley · driveway · parking_aisle · emergency_access · drive-through','Précise le type de voie de service et ajuste largeur/couleur.','mod',{layers:[['#AAAAAA',4]]},'Modificateur conditionnel de highway=service.'],
+  ['Surface et qualité','bridge','yes · movable · viaduct','Pont ; les voies reçoivent une bordure/casing distincte.','mod',{layers:[['#333333',7],['#F8F8F8',3]]},'Effet additionnel aux règles de la voie.'],
+  ['Surface et qualité','tunnel · location','yes · underground','Tunnel ou segment souterrain ; généralement rendu en tirets pâles.','mod',{layers:[['#B8C8D9',3],['#DAECED',2]],dash:'7 1'},'Effet additionnel aux règles de la voie.'],
+  ['Surface et qualité','intermittent · seasonal','wwi_yes · seas_yes','Cours d’eau intermittent/saisonnier ; ajoute un trait bleu pâle discontinu.','mod',{layers:[['#66B3DDFF',3]],dash:'2 8'},'Modificateur conditionnel des objets aquatiques.'],
+
+  // Accès, cyclabilité et difficulté
+  ['Accès et difficulté','access','private · destination','Accès privé ou réservé à la desserte ; pictogramme répété sur la voie dans les couches d’accès.','mod',{layers:[['#777777',3]],marker:'🔒'},'Codes d’accès ; symbole selon la couche et le profil.'],
+  ['Accès et difficulté','access','acc_no · forestry · discouraged','Interdit, forestier ou déconseillé (valeurs OAM normalisées) ; pictogramme d’interdiction/limitation.','mod',{layers:[['#777777',3]],marker:'⊘'},'Codes d’accès ; pas une couleur de ligne autonome.'],
+  ['Accès et difficulté','access','permit · acc_con_no · acc_off_no · members_only','Autorisation requise, interdiction conditionnelle/hors route ou réservé aux membres.','mod',{layers:[['#777777',3]],marker:'!'},'Codes utilisés selon l’objet ; certaines règles sont surfaciques ou ponctuelles.'],
+  ['Accès et difficulté','bicycle','bic_yes · bic_designated · bic_permissive','Circulation vélo autorisée, désignée ou tolérée.','mod',{layers:[['#3366FF',3]],dash:'15 4'},'Influence les lignes cyclables et règles VTT ; les styles détaillés relèvent surtout de Cycling/MTB.'],
+  ['Accès et difficulté','bicycle','bic_no · bic_private · bic_forestry','Vélo interdit, privé ou soumis à restriction forestière.','mod',{layers:[['#777777',3]],marker:'⊘'},'Codes OAM ; effets conditionnels au profil et à la couche.'],
+  ['Accès et difficulté','bicycle','bic_destination · bic_permit','Vélo autorisé pour desserte ou sur autorisation.','mod',{layers:[['#777777',3]],marker:'!'},'Codes OAM ; effets conditionnels au profil et à la couche.'],
+  ['Accès et difficulté','foot','ft_yes · ft_designated · ft_permissive','Accès piéton autorisé, désigné ou toléré.','mod',{layers:[['#9C6800',3]],dash:'17 1'},'Codes OAM ; modifient notamment le rendu des cycleways et chemins équestres.'],
+  ['Accès et difficulté','foot','ft_no · ft_private','Piétons interdits ou accès piéton privé.','mod',{layers:[['#777777',3]],marker:'⊘'},'Codes OAM ; peuvent changer la représentation d’une piste cyclable.'],
+  ['Accès et difficulté','foot','ft_destination · ft_permit','Accès piéton limité à la desserte ou sur autorisation.','mod',{layers:[['#777777',3]],marker:'!'},'Codes OAM ; pas de trait indépendant.'],
+  ['Accès et difficulté','cycleway_lane · cycleway_track','cw_lane_both · cw_track_both','Bande ou piste cyclable dans les deux sens le long d’une route.','off',{layers:[['#3366FF',6],['#FFFFFF',2]]},'Règles sous bike ; catégorie absente de Hiking.'],
+  ['Accès et difficulté','cycleway_lane · cycleway_track','cw_lane_right · cw_track_right · cw_lane_oneway · cw_track_oneway','Bande/piste cyclable du côté droit ou à sens unique.','off',{layers:[['#3366FF',4],['#FFFFFF',2]]},'Règles sous bike ; catégorie absente de Hiking.'],
+  ['Accès et difficulté','cycleway_lane · cycleway_track','cw_lane_left · cw_track_left · cw_lane_oneway_rev · cw_track_oneway_rev','Bande/piste cyclable du côté gauche ou à sens unique inversé.','off',{layers:[['#3366FF',4],['#FFFFFF',2]]},'Règles sous bike ; catégorie absente de Hiking.'],
+  ['Accès et difficulté','sac_scale','T1','Randonnée en montagne facile (T1) ; orange.','on',{layers:[['#FFAA00',3]],dash:'17 1'},'Catégorie Randonnée active ; le tireté précis varie avec trail_visibility.'],
+  ['Accès et difficulté','sac_scale','T2','Randonnée en montagne moyenne (T2) ; bleu.','on',{layers:[['#3052FF',3]],dash:'17 1'},'Catégorie Randonnée active.'],
+  ['Accès et difficulté','sac_scale','T3','Randonnée en montagne exigeante (T3) ; rouge.','on',{layers:[['#FF0000',3]],dash:'17 1'},'Catégorie Randonnée active.'],
+  ['Accès et difficulté','sac_scale','T4','Randonnée alpine difficile (T4) ; noir.','on',{layers:[['#000000',3]],dash:'17 1'},'Catégorie Randonnée active.'],
+  ['Accès et difficulté','sac_scale','T5 · T6','Randonnée alpine très difficile/extrême ; noir avec surimpression claire.','on',{layers:[['#000000',4],['#FFFFFF',1]],dash:'1 2'},'Catégorie Randonnée active.'],
+  ['Accès et difficulté','mtb_scale','mtbs_0','Difficulté VTT très facile ; bleu presque continu.','off',{layers:[['#3052FF',3]],dash:'17 1'},'Catégorie MTB ; indisponible dans Hiking.'],
+  ['Accès et difficulté','mtb_scale','mtbs_1','Difficulté VTT facile ; bleu + rouge en tirets.','off',{layers:[['#3052FF',3],['#FF0000',1]],dash:'12 13'},'Catégorie MTB ; indisponible dans Hiking.'],
+  ['Accès et difficulté','mtb_scale','mtbs_2','Difficulté VTT modérée ; rouge presque continu.','off',{layers:[['#FF0000',3]],dash:'17 1'},'Catégorie MTB ; indisponible dans Hiking.'],
+  ['Accès et difficulté','mtb_scale','mtbs_3','Difficulté VTT difficile ; rouge + noir en tirets.','off',{layers:[['#FF0000',3],['#000000',1]],dash:'12 13'},'Catégorie MTB ; indisponible dans Hiking.'],
+  ['Accès et difficulté','mtb_scale','mtbs_4','Difficulté VTT très difficile ; noir.','off',{layers:[['#000000',3]],dash:'25 1'},'Catégorie MTB ; indisponible dans Hiking.'],
+  ['Accès et difficulté','mtb_scale','mtbs_5 · mtbs_6','Difficulté VTT extrême ; pointillés noirs serrés.','off',{layers:[['#000000',3]],dash:'2 1'},'Catégorie MTB ; indisponible dans Hiking.'],
+  ['Accès et difficulté','mtb_scale_uphill','mtbu_0 · mtbu_1 · mtbu_2 · mtbu_3 · mtbu_4 · mtbu_5','Difficulté en montée VTT. Le XML dessine une surimpression claire en tirets mais ne définit pas une couleur différente pour chaque valeur mtbu_*.','off',{layers:[['#D0D0D0',3]],dash:'4 22'},'Catégorie MTB ; indisponible dans Hiking ; valeur sans style propre.'],
+  ['Accès et difficulté','trail_visibility','excellent · good · valeur absente (~)','Sentier bien visible ou visibilité non renseignée ; trait proche du continu.','on',{layers:[['#9C6800',3]],dash:'17 1'},'Catégorie Randonnée active ; le motif dépend aussi de sac_scale/surface.'],
+  ['Accès et difficulté','trail_visibility','intermediate','Sentier de visibilité moyenne ; tirets rapprochés.','on',{layers:[['#9C6800',3]],dash:'9 7'},'Catégorie Randonnée active.'],
+  ['Accès et difficulté','trail_visibility','bad · horrible · no','Sentier difficile à distinguer ; tirets espacés.','on',{layers:[['#9C6800',3]],dash:'4 6'},'Catégorie Randonnée active.'],
+  ['Accès et difficulté','oneway · oneway:bicycle','yes · -1 · ow_bic_no','Sens unique général ou cyclable ; flèches répétées sur certaines lignes.','off',{layers:[['#3366FF',3]],marker:'→'},'Symboles d’orientation principalement dans les règles Cycling/MTB.']
+];
+
+const labels = {on:['Actif en Randonnée','on'],off:['Inactif en Randonnée · zoom 14','off'],mod:['Conditionnel · pas un type de voie','mod'],opt:['Couche optionnelle','opt']};
+const body = document.getElementById('rows');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function swatch(spec, status, label) {
+  let paths='';
+  if (spec.marker) {
+    const mark = spec.marker;
+    paths += `<line x1="8" y1="16" x2="148" y2="16" stroke="#888" stroke-width="3" stroke-dasharray="4 4"/><circle cx="78" cy="16" r="10" fill="#fff" stroke="#778"/><text x="78" y="20" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#344">${esc(mark)}</text>`;
+  } else if (spec.colors) {
+    const gap=140/spec.colors.length;
+    spec.colors.forEach((color,i)=>{
+      const x=8+i*gap, x2=x+gap-1;
+      paths += `<path d="M${x} 16 H${x2}" fill="none" stroke="#606060" stroke-width="5"/><path d="M${x} 16 H${x2}" fill="none" stroke="${esc(color)}" stroke-width="3"/>`;
+    });
+  } else {
+    const layers = spec.layers || [];
+    layers.forEach((l,i) => {
+      const dash = spec.dash ? ` stroke-dasharray="${esc(spec.dash)}"` : '';
+      paths += `<path d="M8 16 C38 9 62 23 86 16 S126 10 148 16" fill="none" stroke="${esc(l[0])}" stroke-width="${l[1]}"${dash} stroke-linecap="butt"/>`;
+    });
+  }
+  const opacity = status === 'off' ? '.72' : '1';
+  return `<svg class="sample" viewBox="0 0 156 32" role="img" aria-label="${esc(label)}" style="opacity:${opacity}">${paths}</svg>`;
+}
+const ids = new Map();
+data.forEach((r,i) => {
+  const ref='T'+String(i+1).padStart(3,'0');
+  const key=JSON.stringify(r);
+  ids.set(ref,{ref, family:r[0], tag:r[1], code:r[2], meaning:r[3], status:r[4]});
+  if (i===0 || r[0]!==data[i-1][0]) {
+    const group=document.createElement('tr'); group.className='group-row';
+    group.innerHTML=`<th colspan="8">${esc(r[0])}</th>`; body.appendChild(group);
+  }
+  const row=document.createElement('tr'); row.className='item'; row.dataset.filter=r[4];
+  row.dataset.search=(ref+' '+r.slice(0,4).join(' ')).toLowerCase();
+  const detail=r[6] ? `<span class="detail">${esc(r[6])}</span>` : '';
+  const pill=labels[r[4]];
+  row.innerHTML=`<td class="pick"><input type="checkbox" class="choose" aria-label="Ajouter ${esc(r[1]+' '+r[2])} à la sélection Gravel" data-ref="${ref}"></td><td class="refcode">${ref}</td><td class="meaning">${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td><code>${esc(r[2])}</code></td><td>${swatch(r[5],r[4],r[2])}</td><td class="meaning">${esc(r[3])}${detail}</td><td><span class="pill ${pill[1]}">${pill[0]}</span></td>`;
+  body.appendChild(row);
+});
+const boxes=[...document.querySelectorAll('.choose')];
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('elements-gravel-selection')||'[]')}catch{return []}})();
+boxes.forEach(box=>{box.checked=saved.includes(box.dataset.ref);box.addEventListener('change',save)});
+function save(){try{localStorage.setItem('elements-gravel-selection',JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.dataset.ref)))}catch{};updateCount()}
+function updateCount(){document.getElementById('count').textContent=`${boxes.filter(b=>b.checked).length} sélectionnée(s) · ${data.length} lignes`}
+function filter(){
+  const q=document.getElementById('search').value.trim().toLowerCase(); const s=document.getElementById('statusFilter').value; let visible=0;
+  document.querySelectorAll('tr.item').forEach(row=>{const show=row.dataset.search.includes(q)&&(s==='all'||row.dataset.filter===s);row.style.display=show?'':'none';if(show)visible++});
+  document.querySelectorAll('tr.group-row').forEach(group=>{let next=group.nextElementSibling,has=false;while(next&&next.classList.contains('item')){if(next.style.display!=='none')has=true;next=next.nextElementSibling}group.style.display=has?'':'none'});
+  document.getElementById('empty').style.display=visible?'none':'block';
+}
+document.getElementById('search').addEventListener('input',filter);document.getElementById('statusFilter').addEventListener('change',filter);
+document.getElementById('clear').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);save()});
+document.getElementById('export').addEventListener('click',()=>{
+  const chosen=boxes.filter(b=>b.checked).map(b=>ids.get(b.dataset.ref));
+  if(!chosen.length){alert('Cochez au moins une ligne avant l’export.');return}
+  const csv=[['Réf.','Famille','Clé','Code','Signification'],...chosen.map(x=>[x.ref,x.family,x.tag,x.code,x.meaning])].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='selection-gravel-elements.csv';a.click();URL.revokeObjectURL(a.href)
+});
+updateCount();filter();
+</script>
+</body>
+</html>

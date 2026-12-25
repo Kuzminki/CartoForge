@@ -1,0 +1,296 @@
+<div id="legend-elements-v4">
+  <style>
+    #legend-elements-v4 {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: var(--font-size-base, 14px);
+    }
+    #legend-elements-v4 * { box-sizing: border-box; }
+    #legend-elements-v4 .legend-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #legend-elements-v4 h2,
+    #legend-elements-v4 h3 { margin: 0; }
+    #legend-elements-v4 h2 { font-size: 1.2em; font-weight: 600; }
+    #legend-elements-v4 h3 { font-size: 1em; font-weight: 600; margin-bottom: 8px; }
+    #legend-elements-v4 .profile {
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: .86em;
+      white-space: nowrap;
+    }
+    #legend-elements-v4 .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    #legend-elements-v4 section {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--card-foreground);
+    }
+    #legend-elements-v4 .legend-row {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 37px;
+      padding: 4px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    }
+    #legend-elements-v4 .legend-row:last-child { border-bottom: 0; }
+    #legend-elements-v4 .group-label {
+      margin: 10px 0 3px;
+      color: var(--muted-foreground);
+      font-size: .8em;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    #legend-elements-v4 .legend-row svg {
+      display: block;
+      width: 100%;
+      height: 26px;
+      overflow: visible;
+    }
+    #legend-elements-v4 .label { font-weight: 500; line-height: 1.25; }
+    #legend-elements-v4 .detail {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted-foreground);
+      font-size: .82em;
+      font-weight: 400;
+    }
+    @media (max-width: 560px) {
+      #legend-elements-v4 .legend-grid { grid-template-columns: 1fr; }
+      #legend-elements-v4 .legend-row { grid-template-columns: 88px minmax(0, 1fr); }
+    }
+  </style>
+
+  <div class="legend-head">
+    <h2>Légende · Randonnée et VTT</h2>
+    <span class="profile">Profils du style</span>
+  </div>
+
+  <div class="legend-grid">
+    <section aria-labelledby="legend-routes-title">
+      <h3 id="legend-routes-title">Réseaux d’itinéraires</h3>
+      <div class="group-label">Randonnée · hknetwork</div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait jaune">
+          <path d="M4 13 C24 5 38 20 56 12 S82 7 100 13" fill="none" stroke="rgba(240,255,0,.88)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <span class="label">Local <span class="detail">lwn · own</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait vert">
+          <path d="M4 13 C24 5 38 20 56 12 S82 7 100 13" fill="none" stroke="rgba(0,255,80,.63)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <span class="label">Régional <span class="detail">rwn</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait rose rouge">
+          <path d="M4 13 C24 5 38 20 56 12 S82 7 100 13" fill="none" stroke="rgba(255,64,128,.56)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <span class="label">National <span class="detail">nwn</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait bleu">
+          <path d="M4 13 C24 5 38 20 56 12 S82 7 100 13" fill="none" stroke="rgba(32,96,255,.44)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <span class="label">International <span class="detail">iwn</span></span>
+      </div>
+      <div class="group-label">VTT · mtbnetwork</div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait jaune vert">
+          <path d="M4 13 C24 5 38 20 56 12 S82 7 100 13" fill="none" stroke="rgba(240,255,0,.67)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <span class="label">Local <span class="detail">lmn · omn</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait vert">
+          <path d="M4 13 C24 5 38 20 56 12 S82 7 100 13" fill="none" stroke="rgba(0,255,80,.53)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <span class="label">Régional à international <span class="detail">rmn · nmn · imn</span></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="legend-ways-title">
+      <h3 id="legend-ways-title">Routes et chemins</h3>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait jaune pâle bordé">
+          <path d="M4 13 H100" fill="none" stroke="#333333" stroke-width="6" stroke-linecap="round" />
+          <path d="M4 13 H100" fill="none" stroke="#FFFF88" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span class="label">Autoroute</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait orange">
+          <path d="M4 13 H100" fill="none" stroke="#FF9500" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <span class="label">Route principale</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait jaune">
+          <path d="M4 13 H100" fill="none" stroke="#FFDF33" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span class="label">Route secondaire</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Rue blanche bordée de gris foncé">
+          <path d="M4 13 H100" fill="none" stroke="#222222" stroke-width="6" stroke-linecap="round" />
+          <path d="M4 13 H100" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span class="label">Rue locale</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait brun">
+          <path d="M4 13 H100" fill="none" stroke="#925D3A" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span class="label">Chemin forestier</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="legend-mtb-title">
+      <h3 id="legend-mtb-title">Sentiers VTT · difficulté mtb_scale</h3>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Pointillés bleus courts">
+          <path d="M2 13 H102" fill="none" stroke="#3052FF" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Niveau 0 <span class="detail">mtbs_0</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Pointillés bleus et rouges espacés">
+          <path d="M2 13 H102" fill="none" stroke="#3052FF" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="butt" />
+          <path d="M2 13 H102" fill="none" stroke="#FF0000" stroke-width="3" stroke-dasharray="0 5 2 5" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Niveau 1 <span class="detail">mtbs_1 · bleu + rouge</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Pointillés rouges">
+          <path d="M2 13 H102" fill="none" stroke="#FF0000" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Niveau 2 <span class="detail">mtbs_2</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Pointillés rouges et noirs espacés">
+          <path d="M2 13 H102" fill="none" stroke="#FF0000" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="butt" />
+          <path d="M2 13 H102" fill="none" stroke="#000000" stroke-width="3" stroke-dasharray="0 5 2 5" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Niveau 3 <span class="detail">mtbs_3 · rouge + noir</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Pointillés noirs">
+          <path d="M2 13 H102" fill="none" stroke="#000000" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Niveau 4 <span class="detail">mtbs_4</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Pointillés noirs très serrés">
+          <path d="M2 13 H102" fill="none" stroke="#000000" stroke-width="3" stroke-dasharray="1 1 1 3" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Niveaux 5–6 <span class="detail">mtbs_5 · mtbs_6</span></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="legend-visibility-title">
+      <h3 id="legend-visibility-title">Visibilité du sentier · trail_visibility</h3>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait brun quasi continu">
+          <path d="M2 13 H102" fill="none" stroke="#9C6800" stroke-width="3" stroke-dasharray="17 1" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Bon tracé <span class="detail">excellent · good</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait brun en tirets">
+          <path d="M2 13 H102" fill="none" stroke="#9C6800" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Tracé intermédiaire <span class="detail">intermediate</span></span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Trait brun en pointillés espacés">
+          <path d="M2 13 H102" fill="none" stroke="#9C6800" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="butt" />
+        </svg>
+        <span class="label">Tracé peu visible <span class="detail">bad · horrible · no</span></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="legend-water-title">
+      <h3 id="legend-water-title">Eau et relief</h3>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Surface bleu clair">
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="#F8F8F8" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="#B3DDFF" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="none" stroke="var(--border)" />
+        </svg>
+        <span class="label">Lac / plan d’eau</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Cours d’eau bleu">
+          <path d="M4 14 C19 6 27 21 44 13 S70 7 81 14 S94 19 100 10" fill="none" stroke="#B3DDFF" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span class="label">Cours d’eau</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Courbe de niveau fine brun gris">
+          <path d="M4 13 C20 3 38 23 54 13 S83 3 100 13" fill="none" stroke="#8E8072" stroke-width="1" />
+        </svg>
+        <span class="label">Courbe mineure</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Courbe de niveau épaisse brun gris">
+          <path d="M4 13 C20 3 38 23 54 13 S83 3 100 13" fill="none" stroke="#8E8072" stroke-width="2.5" />
+        </svg>
+        <span class="label">Courbe maîtresse</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="legend-land-title">
+      <h3 id="legend-land-title">Couverture du sol</h3>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Zone verte forêt">
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="#F8F8F8" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="#A5CBA5" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="none" stroke="var(--border)" />
+        </svg>
+        <span class="label">Forêt</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Zone vert pâle prairie">
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="#F8F8F8" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="rgba(230,255,219,.733)" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="none" stroke="var(--border)" />
+        </svg>
+        <span class="label">Prairie / herbe</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Zone vert clair culture">
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="#F8F8F8" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="rgba(245,255,219,.733)" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="none" stroke="var(--border)" />
+        </svg>
+        <span class="label">Champ cultivé</span>
+      </div>
+      <div class="legend-row">
+        <svg viewBox="0 0 104 26" role="img" aria-label="Zone gris vert pâle résidentielle">
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="#F8F8F8" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="rgba(240,242,233,.733)" />
+          <rect x="5" y="3" width="94" height="20" rx="4" fill="none" stroke="var(--border)" />
+        </svg>
+        <span class="label">Zone résidentielle</span>
+      </div>
+    </section>
+  </div>
+</div>
